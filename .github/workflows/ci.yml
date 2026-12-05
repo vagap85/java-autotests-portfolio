@@ -22,12 +22,12 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    # Добавляем флаги для Chrome, чтобы он работал в контейнере
+    # Запускаем тесты с флагами для Chrome, чтобы он работал в контейнере
     - name: Build with Gradle
       run: |
         ./gradlew test \
           -Dselenide.headless=true \
-          -Dchromeoptions.args="--no-sandbox,--disable-dev-shm-usage"
+          -Dchromeoptions.args="--headless=new,--no-sandbox,--disable-dev-shm-usage,--disable-gpu"
 
     - name: Generate Allure Report
       if: always()
