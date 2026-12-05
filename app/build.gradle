@@ -45,14 +45,13 @@ test {
 }
 
 allure {
-    // Использовать Node.js, установленный в системе (через actions/setup-node)
-    // Это предотвращает попытку скачать Node.js через Maven Central и избежать 429
-    useSystemNode = true
+    // Ключевое изменение: использовать Allure 2 (на основе Java, без Node.js)
+    version = "2.42.1"
 }
 
-// Отключаем Configuration Cache для всех задач, связанных с Allure и Node.js
+// Отключаем Configuration Cache для задач Allure
 tasks.configureEach { task ->
-    if (task.name.toLowerCase().contains('allure') || task.name.toLowerCase().contains('node')) {
-        task.notCompatibleWithConfigurationCache("Allure/Node plugin is not compatible with configuration cache")
+    if (task.name.toLowerCase().contains('allure')) {
+        task.notCompatibleWithConfigurationCache("Allure plugin is not compatible with configuration cache")
     }
 }
