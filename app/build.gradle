@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+     id 'io.qameta.allure' version '4.3.0'  // Добавили плагин Allure
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.17.0'
+
+    // RestAssured для API-тестов
+    testImplementation 'io.rest-assured:rest-assured:5.4.0'
+    testImplementation 'com.codeborne:selenide:7.3.0'
+
+    // Allure
+    testImplementation 'io.qameta.allure:allure-junit5:2.27.0'
+
+    // AssertJ для читаемых проверок
+    testImplementation 'org.assertj:assertj-core:3.25.3'
+    
+    // Lombok (пригодится позже для моделей)
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+    annotationProcessor 'org.projectlombok:lombok:1.18.32'
+    testCompileOnly 'org.projectlombok:lombok:1.18.32'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.32'
+}
+
+// Важно для JUnit 5!
+test {
+    useJUnitPlatform()
+}
+// Отключаем Configuration Cache для задач Allure, так как плагин пока несовместим с ним
+tasks.configureEach { task ->
+    if (task.name.startsWith('allure') || task.name == 'downloadAllure') {
+        task.notCompatibleWithConfigurationCache("Allure plugin is not compatible with configuration cache")
+    }
+}
