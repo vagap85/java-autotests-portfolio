@@ -44,6 +44,12 @@ test {
     systemProperty 'chromeoptions.args', '--headless=new,--no-sandbox,--disable-dev-shm-usage,--disable-gpu'
 }
 
+allure {
+    // Использовать Node.js, установленный в системе (через actions/setup-node)
+    // Это предотвращает попытку скачать Node.js через Maven Central и избежать 429
+    useSystemNode = true
+}
+
 // Отключаем Configuration Cache для всех задач, связанных с Allure и Node.js
 tasks.configureEach { task ->
     if (task.name.toLowerCase().contains('allure') || task.name.toLowerCase().contains('node')) {
