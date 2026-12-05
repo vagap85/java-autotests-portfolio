@@ -24,10 +24,7 @@ jobs:
 
     # Запускаем тесты с флагами для Chrome, чтобы он работал в контейнере
     - name: Build with Gradle
-      run: |
-        ./gradlew test \
-          -Dselenide.headless=true \
-          -Dchromeoptions.args="--headless=new,--no-sandbox,--disable-dev-shm-usage,--disable-gpu"
+      run: ./gradlew test
 
     - name: Generate Allure Report
       if: always()
